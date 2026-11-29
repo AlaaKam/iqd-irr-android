@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/scroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:id="@+id/content"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingLeft="20dp"
+        android:paddingRight="20dp"
+        android:paddingTop="22dp"
+        android:paddingBottom="24dp">
+
+        <!-- Header: title + time, language, share text, refresh -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxLines="2"
+                    android:text="Exchange Rates"
+                    android:textColor="@color/text"
+                    android:textSize="19sp"
+                    android:fontFamily="sans-serif-medium" />
+
+                <TextView
+                    android:id="@+id/rate_time"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxLines="2"
+                    android:text="Tap refresh to get the rates"
+                    android:textColor="@color/muted"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/lang_button"
+                android:layout_width="wrap_content"
+                android:layout_height="42dp"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_pill"
+                android:gravity="center"
+                android:minWidth="42dp"
+                android:paddingLeft="10dp"
+                android:paddingRight="10dp"
+                android:text="EN"
+                android:textColor="@color/text"
+                android:textSize="15sp"
+                android:fontFamily="sans-serif-medium"
+                android:contentDescription="Language" />
+
+            <FrameLayout
+                android:id="@+id/settings_button"
+                style="@style/HeaderButton"
+                android:contentDescription="Settings">
+
+                <ImageView
+                    android:layout_width="21dp"
+                    android:layout_height="21dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_settings" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/share_button"
+                style="@style/HeaderButton"
+                android:contentDescription="Share rates">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_share" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/refresh_button"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:layout_marginStart="7dp"
+                android:background="@drawable/bg_btn_green"
+                android:elevation="4dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="Refresh rates">
+
+                <ImageView
+                    android:id="@+id/refresh_icon"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_refresh" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <!-- Rates card -->
+        <LinearLayout
+            android:id="@+id/rate_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/bg_rate_card"
+            android:elevation="6dp"
+            android:orientation="vertical"
+            android:paddingLeft="20dp"
+            android:paddingRight="20dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp">
+
+            <LinearLayout
+                android:id="@+id/row_iqd"
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:background="?android:attr/selectableItemBackground"
+                android:baselineAligned="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView android:id="@+id/l_iqd" style="@style/RateLabel" android:text="🇮🇶  1 $ =" />
+                <TextView android:id="@+id/rate_iqd" style="@style/RateValue" android:text="—" />
+                <TextView android:id="@+id/a_iqd" style="@style/Arrow" />
+                <TextView android:id="@+id/u_iqd" style="@style/RateUnit" android:text="IQD" />
+            </LinearLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@drawable/bg_divider" />
+
+            <LinearLayout
+                android:id="@+id/row_toman"
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:background="?android:attr/selectableItemBackground"
+                android:baselineAligned="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView android:id="@+id/l_toman" style="@style/RateLabel" android:text="🇮🇷  1 $ =" />
+                <TextView android:id="@+id/rate_toman" style="@style/RateValue" android:text="—" />
+                <TextView android:id="@+id/a_toman" style="@style/Arrow" />
+                <TextView android:id="@+id/u_toman" style="@style/RateUnit" android:text="Toman" />
+            </LinearLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@drawable/bg_divider" />
+
+            <LinearLayout
+                android:id="@+id/row_gold"
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:background="?android:attr/selectableItemBackground"
+                android:baselineAligned="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView android:id="@+id/l_gold" style="@style/RateLabel" android:text="🥇  Gold 21" />
+                <TextView android:id="@+id/rate_gold" style="@style/RateValue" android:text="—" android:textColor="@color/gold" />
+                <TextView android:id="@+id/a_gold" style="@style/Arrow" />
+                <TextView android:id="@+id/u_gold" style="@style/RateUnit" android:text="IQD" />
+            </LinearLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@drawable/bg_divider" />
+
+            <TextView
+                android:id="@+id/chart_button"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:background="?android:attr/selectableItemBackground"
+                android:gravity="center"
+                android:text="📈  Charts"
+                android:textColor="@color/green"
+                android:textSize="15sp" />
+        </LinearLayout>
+
+        <!-- Converter -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:paddingLeft="18dp"
+            android:paddingRight="18dp"
+            android:paddingTop="14dp"
+            android:paddingBottom="6dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/f_usd"
+                    style="@style/FieldLabel"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="🇺🇸  US Dollar" />
+
+                <FrameLayout
+                    android:id="@+id/screenshot_button"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:background="@drawable/bg_btn_glass"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="Share screenshot">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_camera" />
+                </FrameLayout>
+            </LinearLayout>
+            <LinearLayout style="@style/FieldBox">
+                <EditText android:id="@+id/usd_input" style="@style/FieldInput" />
+                <TextView style="@style/FieldUnit" android:text="$" />
+            </LinearLayout>
+
+            <TextView android:id="@+id/f_iqd" style="@style/FieldLabel" android:text="🇮🇶  Iraqi Dinar" />
+            <LinearLayout style="@style/FieldBox">
+                <EditText android:id="@+id/iqd_input" style="@style/FieldInput" />
+                <TextView android:id="@+id/fu_iqd" style="@style/FieldUnit" android:text="IQD" />
+            </LinearLayout>
+
+            <TextView android:id="@+id/f_toman" style="@style/FieldLabel" android:text="🇮🇷  Iranian Toman" />
+            <LinearLayout style="@style/FieldBox">
+                <EditText android:id="@+id/toman_input" style="@style/FieldInput" />
+                <TextView android:id="@+id/fu_toman" style="@style/FieldUnit" android:text="Toman" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/credit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:gravity="center"
+            android:letterSpacing="0.06"
+            android:text="Designed and programmed by AK"
+            android:textColor="#FF34E0A1"
+            android:textSize="12sp"
+            android:textDirection="ltr" />
+    </LinearLayout>
+</ScrollView>
