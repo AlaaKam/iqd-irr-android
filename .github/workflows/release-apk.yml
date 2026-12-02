@@ -59,7 +59,10 @@ jobs:
           KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
           KS_PASS: ${{ secrets.KS_PASS }}
         run: |
-          echo "$KEYSTORE_B64" | base64 -d > release.keystore
+          echo "$KEYSTORE_B64" | tr -d ' \r\n' | base64 -d > release.keystore
+          # Safe diagnostics (no secret values): the key file's fingerprint and the password's length.
+          echo "keystore sha256 starts: $(sha256sum release.keystore | cut -c1-16)  size: $(stat -c %s release.keystore) bytes"
+          echo "KS_PASS length: ${#KS_PASS}"
           ./build.sh
           rm -f release.keystore
 
