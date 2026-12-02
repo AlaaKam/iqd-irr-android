@@ -1,0 +1,89 @@
+name: Release APK
+
+# Builds and signs the APK and publishes it as a GitHub release, with version.json for in-app updates.
+# Runs when AndroidManifest.xml has a versionCode that has no release yet (or by hand from the Actions tab).
+# Needs two repository secrets (Settings → Secrets and variables → Actions):
+#   KEYSTORE_B64 = the release.keystore file, base64-encoded
+#   KS_PASS      = the keystore password
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read version
+        id: v
+        run: |
+          code=$(grep -o 'android:versionCode="[0-9]*"' AndroidManifest.xml | grep -o '[0-9]*')
+          name=$(grep -o 'android:versionName="[^"]*"' AndroidManifest.xml | cut -d'"' -f2)
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          if gh release view "v$code" >/dev/null 2>&1; then
+            echo "Release v$code already exists — nothing to do."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check signing secrets
+        if: steps.v.outputs.skip == 'false'
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.KS_PASS }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ] || [ -z "$KS_PASS" ]; then
+            echo "::error::Add the repository secrets KEYSTORE_B64 and KS_PASS (see NOTES.md), then re-run this workflow."
+            exit 1
+          fi
+
+      - name: Install Android build tools
+        if: steps.v.outputs.skip == 'false'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq android-sdk-build-tools android-sdk-platform-23 apksigner dalvik-exchange zip
+
+      - name: Build and sign
+        if: steps.v.outputs.skip == 'false'
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.KS_PASS }}
+        run: |
+          echo "$KEYSTORE_B64" | base64 -d > release.keystore
+          ./build.sh
+          rm -f release.keystore
+
+      - name: Write version.json
+        if: steps.v.outputs.skip == 'false'
+        run: |
+          python3 - <<'PY'
+          import hashlib, json
+          code = int("${{ steps.v.outputs.code }}")
+          notes = json.load(open("release-notes.json")).get(str(code), {})
+          info = {
+              "code": code,
+              "name": "${{ steps.v.outputs.name }}",
+              "apk": f"https://github.com/${{ github.repository }}/releases/download/v{code}/IQD-IRR-Rates.apk",
+              "sha256": hashlib.sha256(open("IQD-IRR-Rates.apk", "rb").read()).hexdigest(),
+              "notes_en": notes.get("en", ""), "notes_ar": notes.get("ar", ""), "notes_fa": notes.get("fa", ""),
+          }
+          json.dump(info, open("version.json", "w"), ensure_ascii=False, indent=1)
+          print(json.dumps(info, ensure_ascii=False, indent=1))
+          PY
+
+      - name: Publish release (marked latest)
+        if: steps.v.outputs.skip == 'false'
+        run: |
+          python3 -c "import json; print(json.load(open('release-notes.json')).get('${{ steps.v.outputs.code }}', {}).get('en', ''))" > notes.txt
+          gh release create "v${{ steps.v.outputs.code }}" IQD-IRR-Rates.apk version.json \
+            --title "IQD ⇄ IRR ${{ steps.v.outputs.name }}" --notes-file notes.txt --latest

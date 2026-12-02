@@ -17,6 +17,8 @@ public final class Notifier {
     private static final String CHANNEL_SOUND = "rates_sound_v1";
     private static final String CHANNEL_SILENT = "rates_silent_v1";
     private static final int ID = 1;
+    private static final int UPDATE_ID = 2;
+    private static final String CHANNEL_UPDATES = "updates_v1";
     private static final int FLAG_IMMUTABLE = 0x04000000;
 
     private Notifier() {}
@@ -80,5 +82,41 @@ public final class Notifier {
                 .setContentIntent(PendingIntent.getActivity(c, 3, open,
                         PendingIntent.FLAG_UPDATE_CURRENT | FLAG_IMMUTABLE));
         nm.notify(ID, b.build());
+    }
+
+    /** "Update available" notification; opens Settings at the update section. Not tied to the rate toggles. */
+    @SuppressWarnings("deprecation")
+    public static void showUpdate(Context c, AppUpdate.Info info) {
+        if (!allowed(c)) return;
+        NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (nm == null) return;
+        Notification.Builder b;
+        if (Build.VERSION.SDK_INT >= 26) {
+            try {
+                Class<?> ch = Class.forName("android.app.NotificationChannel");
+                Object channel = ch.getConstructor(String.class, CharSequence.class, int.class)
+                        .newInstance(CHANNEL_UPDATES, L.t(c, L.UPDATE_CHANNEL), 3 /* IMPORTANCE_DEFAULT */);
+                NotificationManager.class.getMethod("createNotificationChannel", ch).invoke(nm, channel);
+                b = Notification.Builder.class.getConstructor(Context.class, String.class).newInstance(c, CHANNEL_UPDATES);
+            } catch (Exception e) {
+                return;
+            }
+        } else {
+            b = new Notification.Builder(c).setDefaults(Notification.DEFAULT_SOUND);
+        }
+        Intent open = new Intent(c, SettingsActivity.class)
+                .putExtra(SettingsActivity.EXTRA_SHOW_UPDATE, true)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        String text = String.format(L.t(c, L.UPDATE_NOTIF_TEXT), L.num(c, info.name));
+        String notes = info.notes(c);
+        b.setSmallIcon(R.drawable.ic_notify)
+                .setColor(0xFF34E0A1)
+                .setContentTitle(L.t(c, L.UPDATE_NOTIF_TITLE))
+                .setContentText(text)
+                .setStyle(new Notification.BigTextStyle().bigText(notes.isEmpty() ? text : text + "\n" + notes))
+                .setAutoCancel(true)
+                .setContentIntent(PendingIntent.getActivity(c, 4, open,
+                        PendingIntent.FLAG_UPDATE_CURRENT | FLAG_IMMUTABLE));
+        nm.notify(UPDATE_ID, b.build());
     }
 }

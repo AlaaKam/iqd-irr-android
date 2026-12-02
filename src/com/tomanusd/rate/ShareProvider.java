@@ -11,10 +11,11 @@ import android.provider.OpenableColumns;
 import java.io.File;
 import java.io.FileNotFoundException;
 
-/** Hands the screenshot to the app you share with (read-only, only for that share). */
+/** Hands the screenshot to the app you share with, and the downloaded update to Android's installer (read-only). */
 public class ShareProvider extends ContentProvider {
     public static final String AUTHORITY = "com.tomanusd.rate.share";
     public static final String NAME = "rates.png";
+    public static final String APK = "IQD-IRR-Rates.apk";
 
     public static File file(android.content.Context c) {
         File dir = new File(c.getCacheDir(), "shared");
@@ -26,21 +27,34 @@ public class ShareProvider extends ContentProvider {
         return Uri.parse("content://" + AUTHORITY + "/" + NAME);
     }
 
+    public static Uri apkUri() {
+        return Uri.parse("content://" + AUTHORITY + "/" + APK);
+    }
+
+    private File fileFor(Uri uri) throws FileNotFoundException {
+        String last = uri.getLastPathSegment();
+        if (NAME.equals(last)) return file(getContext());
+        if (APK.equals(last)) return AppUpdate.apkFile(getContext());
+        throw new FileNotFoundException();
+    }
+
     @Override public boolean onCreate() { return true; }
 
     @Override
     public ParcelFileDescriptor openFile(Uri uri, String mode) throws FileNotFoundException {
-        if (!NAME.equals(uri.getLastPathSegment())) throw new FileNotFoundException();
-        return ParcelFileDescriptor.open(file(getContext()), ParcelFileDescriptor.MODE_READ_ONLY);
+        return ParcelFileDescriptor.open(fileFor(uri), ParcelFileDescriptor.MODE_READ_ONLY);
     }
 
-    @Override public String getType(Uri uri) { return "image/png"; }
+    @Override public String getType(Uri uri) {
+        return APK.equals(uri.getLastPathSegment()) ? "application/vnd.android.package-archive" : "image/png";
+    }
 
     @Override
     public Cursor query(Uri uri, String[] projection, String sel, String[] args, String sort) {
-        File f = file(getContext());
+        File f;
+        try { f = fileFor(uri); } catch (FileNotFoundException e) { return null; }
         MatrixCursor c = new MatrixCursor(new String[]{OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE});
-        c.addRow(new Object[]{NAME, f.length()});
+        c.addRow(new Object[]{f.getName(), f.length()});
         return c;
     }
 

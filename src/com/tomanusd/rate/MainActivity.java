@@ -73,9 +73,6 @@ public class MainActivity extends Activity {
         findViewById(R.id.screenshot_button).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { shareScreenshot(); }
         });
-        findViewById(R.id.lang_button).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { chooseLanguage(); }
-        });
         findViewById(R.id.settings_button).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 startActivity(new Intent(MainActivity.this, SettingsActivity.class));
@@ -94,6 +91,11 @@ public class MainActivity extends Activity {
             }
         });
         paintCredit();
+        matchCardHeights();
+        final Context appCtx = getApplicationContext();
+        new Thread(new Runnable() {
+            @Override public void run() { AppUpdate.checkInBackground(appCtx); }
+        }).start();
         findViewById(R.id.chart_button).setOnClickListener(chartOpener(0));
         findViewById(R.id.row_iqd).setOnClickListener(chartOpener(0));
         findViewById(R.id.row_toman).setOnClickListener(chartOpener(1));
@@ -153,7 +155,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
-        showRates();
+        applyLanguage();   // the language may have been changed in Settings
         if (System.currentTimeMillis() - Rates.time(this) > AUTO_REFRESH_AFTER) refresh(false);
     }
 
@@ -170,7 +172,6 @@ public class MainActivity extends Activity {
         getWindow().getDecorView().setLayoutDirection(L.direction(this));
         String one = L.t(this, L.ONE_USD);
         text(R.id.title, L.t(this, L.TITLE));
-        text(R.id.lang_button, L.PILL[L.lang(this)]);
         text(R.id.l_toman, "🇮🇷  " + one);
         text(R.id.l_iqd, "🇮🇶  " + one);
         text(R.id.l_gold, "🥇  " + L.t(this, L.GOLD21));
@@ -194,6 +195,34 @@ public class MainActivity extends Activity {
         showRates();
     }
 
+    /** The converter card is kept the same height as the rates card above it. */
+    private void matchCardHeights() {
+        final View rates = findViewById(R.id.rate_card), conv = findViewById(R.id.converter_card);
+        rates.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+            @Override public void onLayoutChange(View v, int l, int t, int r, int b, int ol, int ot, int or, int ob) {
+                if (conv.getMinimumHeight() != v.getHeight()) {
+                    conv.setMinimumHeight(v.getHeight());
+                    conv.requestLayout();
+                }
+            }
+        });
+    }
+
+    /** Fixed box: what 1,000 Iraqi dinars are worth in toman, with the toman amount in Arabic words. */
+    private void showThousand() {
+        double ir = Rates.get(this, Rates.IQD), tr = Rates.get(this, Rates.TOMAN);
+        TextView line = (TextView) findViewById(R.id.k_line), words = (TextView) findViewById(R.id.k_words);
+        if (ir > 0 && tr > 0) {
+            double toman = 1000 / ir * tr;
+            line.setText(L.t(this, L.PER_1000_IQD) + " " + L.num(this, Num.whole(toman)) + " " + L.t(this, L.TOMAN));
+            words.setText(Words.toman(toman));
+            words.setVisibility(View.VISIBLE);
+        } else {
+            line.setText(L.t(this, L.PER_1000_IQD) + " — " + L.t(this, L.TOMAN));
+            words.setVisibility(View.GONE);
+        }
+    }
+
     /** "Designed and programmed by AK" in a green → cyan → gold gradient. */
     private void paintCredit() {
         final TextView credit = (TextView) findViewById(R.id.credit);
@@ -210,25 +239,6 @@ public class MainActivity extends Activity {
 
     private void text(int id, String s) {
         ((TextView) findViewById(id)).setText(s);
-    }
-
-    private void chooseLanguage() {
-        AlertDialog d = new AlertDialog.Builder(this, R.style.DialogTheme)
-                .setTitle(L.t(this, L.LANGUAGE))
-                .setSingleChoiceItems(L.NAMES, L.lang(this), new DialogInterface.OnClickListener() {
-                    @Override public void onClick(DialogInterface dialog, int which) {
-                        dialog.dismiss();
-                        if (which == L.lang(MainActivity.this)) return;
-                        L.setLang(MainActivity.this, which);
-                        applyLanguage();
-                        RateWidget.render(MainActivity.this, null);
-                    }
-                })
-                .setNeutralButton(L.t(this, L.ABOUT), new DialogInterface.OnClickListener() {
-                    @Override public void onClick(DialogInterface dialog, int which) { showInfo(); }
-                })
-                .create();
-        show(d);
     }
 
     private void show(AlertDialog d) {
@@ -287,6 +297,7 @@ public class MainActivity extends Activity {
         tomanRate.setText(Rates.show(this, Rates.TOMAN));
         iqdRate.setText(Rates.show(this, Rates.IQD));
         goldRate.setText(Rates.show(this, Rates.GOLD));
+        showThousand();
         arrow(R.id.a_iqd, Rates.IQD);
         arrow(R.id.a_toman, Rates.TOMAN);
         arrow(R.id.a_gold, Rates.GOLD);
@@ -416,7 +427,7 @@ public class MainActivity extends Activity {
                     .hideSoftInputFromWindow(focus.getWindowToken(), 0);
             focus.clearFocus();
         }
-        final int[] hide = {R.id.lang_button, R.id.settings_button, R.id.share_button,
+        final int[] hide = {R.id.settings_button, R.id.share_button,
                 R.id.refresh_button, R.id.screenshot_button, R.id.chart_button};
         for (int id : hide) findViewById(id).setVisibility(View.INVISIBLE);
         // Let the hidden buttons and the cleared focus redraw first.
@@ -452,14 +463,6 @@ public class MainActivity extends Activity {
     }
 
     // ---- info / manual rate ---------------------------------------------------
-
-    private void showInfo() {
-        show(new AlertDialog.Builder(this, R.style.DialogTheme)
-                .setTitle(L.t(this, L.ABOUT))
-                .setMessage(L.t(this, L.ABOUT_TEXT))
-                .setPositiveButton(L.t(this, L.OK), null)
-                .create());
-    }
 
     /** Long-press on the dinar or toman rate: type the rate by hand. */
     private void askManualRate(final String key, String[] title, final double min, final double max, String hint) {

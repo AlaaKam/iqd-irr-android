@@ -109,8 +109,8 @@ public final class L {
             "ليتم التحديث وإرسال الإشعارات تلقائيًا، يجب السماح للتطبيق بالعمل في الخلفية دون قيود البطارية.",
             "برای به‌روزرسانی و اعلان خودکار، برنامه باید بتواند بدون محدودیت باتری در پس‌زمینه اجرا شود."};
     static final String[] LATER = {"Later", "لاحقًا", "بعداً"};
-    static final String[] CHART_TITLE = {"Rate history", "تاريخ الأسعار", "تاریخچه نرخ"};
-    static final String[] VIEW_CHART = {"📈  Charts", "📈  الرسوم البيانية", "📈  نمودارها"};
+    static final String[] CHART_TITLE = {"Price Index", "مؤشر الأسعار", "شاخص قیمت"};
+    static final String[] VIEW_CHART = {"📈  Price Index", "📈  مؤشر الأسعار", "📈  شاخص قیمت"};
     static final String[][] CHART_TABS = {
             {"Dinar", "Toman", "Gold 21"},
             {"الدينار", "التومان", "ذهب 21"},
@@ -128,6 +128,24 @@ public final class L {
     static final String[] NOTIFY_SUB = {"Alert me when a rate changes", "نبّهني عند تغيّر أي سعر", "وقتی نرخی تغییر کرد خبرم کن"};
     static final String[] SOUND = {"Notification sound", "صوت الإشعار", "صدای اعلان"};
     static final String[] SOUND_SUB = {"Play a sound with the alert", "تشغيل صوت مع التنبيه", "پخش صدا همراه اعلان"};
+    static final String[] PER_1000_IQD = {"1,000 IQD =", "1,000 دينار عراقي =", "۱٬۰۰۰ دینار عراق ="};
+    static final String[] UPDATE_TITLE = {"App update", "تحديث التطبيق", "به‌روزرسانی برنامه"};
+    static final String[] UPDATE_CURRENT = {"Installed version: %s", "النسخة الحالية: %s", "نسخهٔ فعلی: %s"};
+    static final String[] UPDATE_LATEST = {"You have the latest version ✓", "لديك أحدث نسخة ✓", "آخرین نسخه را دارید ✓"};
+    static final String[] UPDATE_AVAILABLE = {"New version %s is available", "تتوفر نسخة جديدة %s", "نسخهٔ جدید %s موجود است"};
+    static final String[] UPDATE_BUTTON = {"Update", "تحديث", "به‌روزرسانی"};
+    static final String[] UPDATE_CHECK = {"Check for updates", "البحث عن تحديث", "بررسی به‌روزرسانی"};
+    static final String[] UPDATE_CHECKING = {"Checking…", "جارٍ البحث…", "در حال بررسی…"};
+    static final String[] UPDATE_DOWNLOADING = {"Downloading… %d%%", "جارٍ التحميل… %d%%", "در حال دانلود… %d%%"};
+    static final String[] UPDATE_FAILED = {"Download failed — try again", "فشل التحميل — حاول مرة أخرى", "دانلود ناموفق بود — دوباره امتحان کنید"};
+    static final String[] UPDATE_CHECK_FAILED = {"Couldn't check for updates", "تعذّر البحث عن تحديث", "بررسی به‌روزرسانی ممکن نشد"};
+    static final String[] UPDATE_ALLOW = {
+            "Allow this app to install updates, then come back and tap Update.",
+            "اسمح لهذا التطبيق بتثبيت التحديثات، ثم ارجع واضغط تحديث.",
+            "به این برنامه اجازهٔ نصب به‌روزرسانی بدهید، سپس برگردید و به‌روزرسانی را بزنید."};
+    static final String[] UPDATE_NOTIF_TITLE = {"Update available", "يتوفر تحديث جديد", "به‌روزرسانی جدید"};
+    static final String[] UPDATE_NOTIF_TEXT = {"Version %s — tap to update", "النسخة %s — اضغط للتحديث", "نسخهٔ %s — برای به‌روزرسانی بزنید"};
+    static final String[] UPDATE_CHANNEL = {"App updates", "تحديثات التطبيق", "به‌روزرسانی برنامه"};
     static final String[] BAD_RATE = {"That doesn't look like a dollar rate", "هذا لا يبدو سعر دولار", "این عدد شبیه نرخ دلار نیست"};
     static final String[] SCREENSHOT_FAILED = {"Couldn't make the screenshot", "تعذّر إنشاء لقطة الشاشة", "ساخت تصویر ممکن نشد"};
 

@@ -48,21 +48,6 @@
                     android:textSize="12sp" />
             </LinearLayout>
 
-            <TextView
-                android:id="@+id/lang_button"
-                android:layout_width="wrap_content"
-                android:layout_height="42dp"
-                android:layout_marginStart="6dp"
-                android:background="@drawable/bg_pill"
-                android:gravity="center"
-                android:minWidth="42dp"
-                android:paddingLeft="10dp"
-                android:paddingRight="10dp"
-                android:text="EN"
-                android:textColor="@color/text"
-                android:textSize="15sp"
-                android:fontFamily="sans-serif-medium"
-                android:contentDescription="Language" />
 
             <FrameLayout
                 android:id="@+id/settings_button"
@@ -181,17 +166,19 @@
                 android:textSize="15sp" />
         </LinearLayout>
 
-        <!-- Converter -->
+        <!-- Converter (same height as the rates card) -->
         <LinearLayout
+            android:id="@+id/converter_card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
             android:background="@drawable/bg_card"
+            android:gravity="center_vertical"
             android:orientation="vertical"
             android:paddingLeft="18dp"
             android:paddingRight="18dp"
-            android:paddingTop="14dp"
-            android:paddingBottom="6dp">
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -208,8 +195,8 @@
 
                 <FrameLayout
                     android:id="@+id/screenshot_button"
-                    android:layout_width="38dp"
-                    android:layout_height="38dp"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
                     android:background="@drawable/bg_btn_glass"
                     android:clickable="true"
                     android:focusable="true"
@@ -238,6 +225,40 @@
                 <EditText android:id="@+id/toman_input" style="@style/FieldInput" />
                 <TextView android:id="@+id/fu_toman" style="@style/FieldUnit" android:text="Toman" />
             </LinearLayout>
+        </LinearLayout>
+
+        <!-- Fixed: 1,000 IQD in toman -->
+        <LinearLayout
+            android:id="@+id/k_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_card"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp">
+
+            <TextView
+                android:id="@+id/k_line"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textColor="@color/text"
+                android:textSize="17sp"
+                android:fontFamily="sans-serif-medium" />
+
+            <TextView
+                android:id="@+id/k_words"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:gravity="center"
+                android:textColor="@color/gold"
+                android:textDirection="rtl"
+                android:textSize="14sp" />
         </LinearLayout>
 
         <TextView

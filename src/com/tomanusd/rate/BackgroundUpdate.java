@@ -8,6 +8,7 @@ public final class BackgroundUpdate {
 
     /** @return true if at least one rate was fetched. */
     public static boolean run(Context c) {
+        AppUpdate.checkInBackground(c);   // new app version? (at most every 6 hours)
         if (!Prefs.autoUpdate(c)) return true;
         // The alarm and the backup job can fire close together; skip the second one.
         long since = System.currentTimeMillis() - Rates.time(c);

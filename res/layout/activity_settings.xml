@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/settings_scroll"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true">
@@ -47,11 +48,35 @@
                 android:fontFamily="sans-serif-medium" />
         </LinearLayout>
 
-        <!-- Auto update + interval -->
+        <!-- Language -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="22dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView android:id="@+id/t_lang" style="@style/SetTitle" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:layout_marginLeft="-4dp"
+                android:layout_marginRight="-4dp"
+                android:orientation="horizontal">
+                <TextView android:id="@+id/lang_0" style="@style/Chip" android:text="English" />
+                <TextView android:id="@+id/lang_1" style="@style/Chip" android:text="العربية" />
+                <TextView android:id="@+id/lang_2" style="@style/Chip" android:text="فارسی" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Auto update + interval -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
             android:background="@drawable/bg_card"
             android:orientation="vertical"
             android:padding="18dp">
@@ -241,5 +266,55 @@
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>
+
+        <!-- App update (Android only) -->
+        <LinearLayout
+            android:id="@+id/update_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView android:id="@+id/t_update" style="@style/SetTitle" />
+            <TextView android:id="@+id/d_update_current" style="@style/SetSub" />
+            <TextView
+                android:id="@+id/d_update_status"
+                style="@style/SetSub"
+                android:layout_marginTop="6dp"
+                android:textColor="@color/green" />
+            <TextView
+                android:id="@+id/d_update_notes"
+                style="@style/SetSub"
+                android:layout_marginTop="6dp"
+                android:lineSpacingExtra="3dp"
+                android:visibility="gone" />
+
+            <ProgressBar
+                android:id="@+id/update_progress"
+                style="@android:style/Widget.Material.ProgressBar.Horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:max="100"
+                android:progressTint="@color/green"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/b_update"
+                style="@style/VendorButton"
+                android:layout_marginTop="12dp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/b_about"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:layout_marginTop="10dp"
+            android:background="?android:attr/selectableItemBackground"
+            android:gravity="center"
+            android:textColor="@color/muted"
+            android:textSize="14sp" />
     </LinearLayout>
 </ScrollView>
